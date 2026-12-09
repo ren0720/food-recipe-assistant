@@ -1,0 +1,31 @@
+{
+    "model_name": "MobileNetV2",
+    "image_size": [
+        224,
+        224
+    ],
+    "channels": 3,
+    "color_mode": "RGB",
+    "input_pixel_range": [
+        0,
+        255
+    ],
+    "preprocessing_included": true,
+    "num_classes": 8,
+    "class_names": [
+        "Banana",
+        "Broccoli",
+        "Carrot",
+        "Corn",
+        "Egg",
+        "Eggplant",
+        "Potato",
+        "Tomato"
+    ],
+    "top_k": 3,
+    "test_accuracy": 0.9923273657289002,
+    "test_macro_f1": 0.9922077481770016,
+    "fine_tuning": false,
+    "test_top3_accuracy": 0.9987212276214834,
+    "tensorflow_version": "2.21.0"
+}

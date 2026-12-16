@@ -1,5 +1,6 @@
 import io
 import base64
+from pathlib import Path
 import streamlit as st
 import requests
 from collections import Counter
@@ -16,6 +17,16 @@ st.set_page_config(
     page_icon="🍳",
     layout="wide"
 )
+
+
+def load_css(css_filename: str):
+    css_path = Path(__file__).parent / css_filename
+    if css_path.exists():
+        css_text = css_path.read_text(encoding="utf-8")
+        st.markdown(f"<style>\n{css_text}\n</style>", unsafe_allow_html=True)
+
+
+load_css("food.css")
 
 # 模型類別 -> 中文顯示名稱
 ZH_NAME_MAP = {
@@ -182,14 +193,26 @@ def search_and_rank_recipes(selected_classes):
 # ==========================================
 # 4. 介面排版
 # ==========================================
-st.title("🍳 智慧食譜助理：食材影像辨識與食譜推薦")
-st.caption("上傳食材照片 ➔ AI 辨識 Top-3 ➔ 人工確認清單 ➔ 依食材吻合率與廚具條件推薦料理")
+st.markdown("""
+<div class="kitchen-hero">
+  <div class="kitchen-plate">
+    <div class="kitchen-brand">The Little Kitchen</div>
+    <h1>智慧食譜助理</h1>
+    <div class="kitchen-subtitle">食材影像辨識與食譜推薦</div>
+  </div>
+</div>
+<div class="kitchen-steps">
+  <span><b>1</b>上傳食材照片</span><span>→</span>
+  <span><b>2</b>AI 辨識與確認</span><span>→</span>
+  <span><b>3</b>探索美味食譜</span>
+</div>
+""", unsafe_allow_html=True)
 
 col_left, col_right = st.columns([1, 1.2], gap="large")
 
 # --- 左欄：上傳照片與 AI 辨識 ---
 with col_left:
-    st.subheader("1. 上傳食材照片")
+    st.markdown('<div class="kitchen-section">1. 上傳食材照片</div>', unsafe_allow_html=True)
     uploaded_file = st.file_uploader(
         "支援 JPG / PNG 格式（建議單張照片包含一種主要食材）",
         type=["jpg", "jpeg", "png"]
@@ -249,7 +272,7 @@ with col_left:
 
 # --- 右欄：已確認食材清單與食譜推薦 ---
 with col_right:
-    st.subheader(f"2. 目前已確認食材 ({len(st.session_state.ingredients_list)} 種)")
+    st.markdown(f'<div class="kitchen-section">2. 目前已確認食材 ({len(st.session_state.ingredients_list)} 種)</div>', unsafe_allow_html=True)
 
     if not st.session_state.ingredients_list:
         st.info("尚未加入任何食材。請從左側上傳照片並確認加入。")
@@ -267,7 +290,7 @@ with col_right:
             st.rerun()
 
         st.divider()
-        st.subheader("3. 推薦料理（依食材吻合率排序）")
+        st.markdown('<div class="kitchen-section">3. 推薦料理（依食材吻合率排序）</div>', unsafe_allow_html=True)
 
         # 廚具篩選器（橫向單選切換）
         cook_filter = st.radio(

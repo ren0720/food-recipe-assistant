@@ -1,0 +1,28 @@
+:root { --cream:#faf6ef; --paper:#fffdf8; --ink:#493326; --blue:#315d96; --red:#b92e35; --line:#dfcbb7; }
+.stApp { background:var(--cream); color:var(--ink); }
+[data-testid="stHeader"] { background:var(--cream); }
+[data-testid="stMainBlockContainer"], .block-container { padding-top: 3.5rem; padding-bottom:3rem; max-width:1500px; }
+.kitchen-hero { background-color:#fff8ef; background-image:linear-gradient(90deg,rgba(194,47,49,.48) 50%,transparent 50%),linear-gradient(rgba(194,47,49,.48) 50%,transparent 50%); background-size:32px 32px; border-radius:18px; padding:20px 12px; display:flex; justify-content:center; overflow:hidden; }
+.kitchen-plate { box-sizing:border-box; width:min(680px,94%); text-align:center; padding:27px 22px; border:8px solid #fffdf8; border-radius:50%; background:#fffdf8; box-shadow:inset 0 0 0 5px #315d96,inset 0 0 0 11px #fffdf8,inset 0 0 0 13px #315d96,0 5px 12px #49332635; }
+.kitchen-brand { font:italic 600 23px Georgia,serif; color:var(--blue); }
+.kitchen-plate h1 { color:var(--ink)!important; font-size:clamp(24px,3.5vw,44px); padding:5px 0; margin:0; line-height:1.25; }
+.kitchen-subtitle { color:var(--blue); font-weight:600; font-size:clamp(13px,1.7vw,19px); }
+.kitchen-steps { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:10px 20px; padding:12px; margin:14px auto 20px; border:1px solid var(--line); border-radius:30px; color:var(--blue); font-weight:600; background:var(--paper); text-align:center; }
+.kitchen-steps b { display:inline-grid; place-items:center; width:25px; height:25px; border-radius:50%; background:var(--blue); color:white; margin-right:6px; }
+.stApp h2,.stApp h3,.stApp h4 { color:var(--blue); }
+[data-testid="stHeading"] h3 { font-weight:750; }
+.kitchen-section { display:inline-block; background:var(--blue); color:white!important; border-radius:5px; padding:8px 16px; font-size:1.2rem; font-weight:700; margin:0 0 6px; }
+.stButton > button { background:var(--paper); color:var(--blue); border:1px solid var(--line); border-radius:10px; font-weight:600; }
+.stButton > button:hover { border-color:var(--red); color:var(--red); background:#fff3eb; }
+.stButton > button[kind="primary"] { background:var(--red); border-color:var(--red); color:white; }
+.stButton > button[kind="primary"]:hover { background:#99252c; color:white; }
+[data-testid="stFileUploaderDropzone"] { background:var(--paper); border:1.5px dashed var(--red); border-radius:12px; }
+[data-testid="stProgress"] [role="progressbar"] > div, .stProgress > div > div > div > div { background-color:var(--red); }
+[data-testid="stVerticalBlockBorderWrapper"], [data-testid="stVerticalBlock"] > [data-testid="stVerticalBlockBorderWrapper"] { border-radius:14px; }
+[data-testid="stVerticalBlockBorderWrapper"]:has([data-testid="stExpander"]), [data-testid="stVerticalBlock"][style*="border"] { background:var(--paper); border-color:var(--blue)!important; }
+[data-testid="stImage"] img { border-radius:10px; }
+[data-testid="stExpander"] details { border-color:var(--line); border-radius:9px; }
+.stApp a { color:var(--blue); }
+.stApp hr { border-color:var(--line); }
+[data-testid="stCaptionContainer"] { color:#786c61; }
+@media(max-width:640px) { .kitchen-hero { padding:14px 4px; } .kitchen-plate { width:98%; padding:24px 15px; } .kitchen-brand { font-size:18px; } .kitchen-steps { gap:8px; font-size:12px; } .kitchen-section { font-size:1rem; } }
